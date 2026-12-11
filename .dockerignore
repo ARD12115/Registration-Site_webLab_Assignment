@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+docker-compose.yml
+README.md
+.DS_Store
+Thumbs.db
+*.log
+.env
+includes/config.php
