@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/config.php';
 
-function str_len(string $s): int { return function_exists('mb_strlen') ? mb_strlen($s) : strlen(utf8_decode($s)); }
+function str_len(string $s): int { return function_exists('mb_strlen') ? mb_strlen($s) : strlen($s); }
 
 function e($v): string { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
 

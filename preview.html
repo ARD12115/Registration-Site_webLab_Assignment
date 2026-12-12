@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registration Portal</title>
+<style>:root{--bg:#f6f7f9;--surface:#fff;--ink:#16202e;--muted:#5b6678;--line:#dfe3ea;--accent:#2447d6;--soft:#e8edff;--bad:#b3261e;--r:10px}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink)}.wrap{max-width:760px;margin:0 auto;padding:0 20px}header.top{background:var(--surface);border-bottom:1px solid var(--line);padding:16px 0}footer.foot{margin-top:40px;border-top:1px solid var(--line);border-bottom:0;color:var(--muted);text-align:center}main{padding-top:28px}h1,h2{margin:0 0 .4em;letter-spacing:-.02em}.muted{color:var(--muted)}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.f{margin-bottom:14px}label,.lbl{display:block;font-weight:600;margin-bottom:4px}label.inline{display:inline-block;font-weight:400;margin-right:16px}input:not([type=radio]):not([type=checkbox]),select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:var(--r);font:inherit;background:var(--surface);color:var(--ink)}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.f.bad input:not([type=radio]):not([type=checkbox]),.f.bad select,.f.bad textarea{border-color:var(--bad)}.err{display:block;color:var(--bad);font-size:.875rem;min-height:1.2em}.btn{display:inline-block;padding:10px 20px;border-radius:var(--r);background:var(--accent);color:#fff;text-decoration:none;border:2px solid var(--accent);cursor:pointer;font:inherit;font-weight:700}.btn.ghost{background:none;color:var(--accent)}.btn:disabled{opacity:.6}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}th{width:34%;background:var(--soft)}@media(max-width:600px){.row{grid-template-columns:1fr;gap:0}}@media print{header.top,footer.foot,.actions{display:none}body{background:#fff}.card{border:0}}</style>
+</head><body><header class="top"><div class="wrap"><strong>Registration Portal</strong></div></header><main class="wrap"><section id="form-area" class="card"><h1>Registration form</h1><p class="muted">Fields marked * are required.</p><form id="reg-form" novalidate>
+ <div class="row"><div class="f"><label for="full_name">Full name *</label><input id="full_name" name="full_name" autocomplete="name"><span class="err"></span></div>
+ <div class="f"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email"><span class="err"></span></div></div>
+ <div class="row"><div class="f"><label for="phone">Phone (10 digits) *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"><span class="err"></span></div>
+ <div class="f"><label for="dob">Date of birth *</label><input id="dob" name="dob" type="date"><span class="err"></span></div></div>
+ <div class="f"><span class="lbl">Gender *</span>
+  <label class="inline"><input type="radio" name="gender" value="Male"> Male</label>
+  <label class="inline"><input type="radio" name="gender" value="Female"> Female</label>
+  <label class="inline"><input type="radio" name="gender" value="Other"> Other</label>
+  <label class="inline"><input type="radio" name="gender" value="Prefer not to say"> Prefer not to say</label>
+  <span class="err"></span></div>
+ <div class="f"><label for="course">Course applying for *</label><select id="course" name="course"><option value="">Select a course</option><option>Computer Science</option><option>Business</option><option>Arts</option><option>Engineering</option><option>Science</option></select><span class="err"></span></div>
+ <div class="f"><span class="lbl">Skills</span>
+  <label class="inline"><input type="checkbox" name="skills[]" value="HTML/CSS"> HTML/CSS</label>
+  <label class="inline"><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</label>
+  <label class="inline"><input type="checkbox" name="skills[]" value="PHP"> PHP</label>
+  <label class="inline"><input type="checkbox" name="skills[]" value="Python"> Python</label>
+  <label class="inline"><input type="checkbox" name="skills[]" value="Design"> Design</label>
+  <label class="inline"><input type="checkbox" name="skills[]" value="Communication"> Communication</label>
+  <span class="err"></span></div>
+ <div class="f"><label for="address">Address *</label><textarea id="address" name="address" rows="3"></textarea><span class="err"></span></div>
+ <div class="f"><label class="inline"><input type="checkbox" name="declaration" value="1"> I declare that the information above is correct. *</label><span class="err"></span></div>
+ <div class="actions"><button class="btn" type="submit">Submit application</button><button class="btn ghost" type="reset">Clear form</button></div>
+</form></section><section id="result" aria-live="polite"></section></main><footer class="top foot"><div class="wrap">Assignment 2 &middot; HTML, CSS, JavaScript, jQuery &amp; PHP</div></footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script>
+// Client-side rules (mirrors server-side validation in process.php / functions.php)
+var Validator = {
+  rules: {
+    full_name: function(v){ return /^[A-Za-z .'-]{3,50}$/.test(v) || 'Enter your name (3-50 letters).'; },
+    email: function(v){ return /^\S+@\S+\.\S+$/.test(v) || 'Enter a valid email address.'; },
+    phone: function(v){ return /^\d{10}$/.test(v.replace(/\D/g,'')) || 'Enter a 10-digit phone number.'; },
+    dob: function(v){
+      if(!v) return 'Enter your date of birth.';
+      var d=new Date(v), now=new Date(), age=now.getFullYear()-d.getFullYear();
+      if(now < new Date(now.getFullYear(), d.getMonth(), d.getDate())) age--;
+      return (d<=now && age>=16) || 'You must be at least 16 years old.';
+    },
+    course: function(v){ return !!v || 'Select a course.'; },
+    address: function(v){ return (v.length>=10 && v.length<=200) || 'Address must be 10-200 characters.'; }
+  },
+  show: function($f, msg){ $f.find('.err').text(msg||''); $f.toggleClass('bad', !!msg); },
+  check: function($form){
+    var ok = true;
+    var self = this;
+    $.each(this.rules, function(name, fn){
+      var $el=$form.find('[name="'+name+'"]'), r=fn($.trim($el.val()));
+      self.show($el.closest('.f'), r===true ? '' : r); if(r!==true) ok=false;
+    });
+    var $g=$form.find('[name=gender]').closest('.f');
+    if(!$form.find('[name=gender]:checked').length){ self.show($g,'Select a gender.'); ok=false; } else self.show($g,'');
+    var $d=$form.find('[name=declaration]').closest('.f');
+    if(!$form.find('[name=declaration]:checked').length){ self.show($d,'Please accept the declaration.'); ok=false; } else self.show($d,'');
+    return ok;
+  }
+};
+$(function(){
+  var dob = new Date(); dob.setFullYear(dob.getFullYear()); 
+  $('#dob').attr('max', dob.toISOString().split('T')[0]);
+  $('#reg-form').on('blur','input[name],select,textarea',function(){
+    var fn=Validator.rules[this.name]; if(!fn) return;
+    var r=fn($.trim($(this).val())); Validator.show($(this).closest('.f'), r===true?'':r);
+  });
+  $('#reg-form').on('submit',function(e){
+    e.preventDefault();
+    var $form=$(this);
+    if(!Validator.check($form)){ $form.find('.bad:first').find('input,select,textarea').first().focus(); return; }
+    var $btn=$form.find('[type=submit]').prop('disabled',true).text('Submitting...');
+    // Mock server success (no PHP backend available in this static preview)
+    setTimeout(function(){
+      var data = $form.serializeArray().reduce(function(o, f){ if(f.value){ if(o[f.name]){ if(Array.isArray(o[f.name])) o[f.name].push(f.value); else o[f.name]=[o[f.name],f.value]; } else o[f.name]=f.value; } return o; }, {});
+      var skills = data.skills ? (Array.isArray(data.skills) ? data.skills : [data.skills]) : [];
+      var ref = 'APP-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2,8).toUpperCase();
+      var html = '<div class="receipt card"><h2>Application received</h2><p class="muted">Reference <strong>'+ref+'</strong> &middot; '+new Date().toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})+', '+new Date().toLocaleTimeString(undefined,{hour:'numeric',minute:'numeric'})+'</p><table>';
+      var rows = {'Full name':data.full_name,'Email':data.email,'Phone':data.phone,'Date of birth':new Date(data.dob).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}),'Gender':data.gender,'Course applied for':data.course,'Skills':skills.length?skills.join(', '):'None selected','Address':data.address};
+      Object.entries(rows).forEach(function(kv){ html+='<tr><th scope="row">'+kv[0]+'</th><td>'+kv[1]+'</td></tr>'; });
+      html+='</table><div class="actions"><button type="button" class="btn" id="print-btn">Print</button><a class="btn ghost" href="index.php">New application</a></div></div>';
+      $('#form-area').hide(); $('#result').html(html); $('html,body').scrollTop(0);
+      $('#print-btn').on('click',function(){ window.print(); });
+      $btn.prop('disabled',false).text('Submit application');
+    }, 600);
+  });
+  $('#print-btn').on('click',function(){ window.print(); });
+});
+</script></body></html>
