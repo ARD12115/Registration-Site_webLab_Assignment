@@ -162,7 +162,9 @@ input:focus,select:focus,textarea:focus{
 }
 .btn.ghost:hover{border-color:var(--line-md);opacity:0.9}
 .btn:disabled{opacity:0.5;cursor:not-allowed}
-.form-actions{
+.foot{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+.error-list{margin:0 0 12px;padding-left:20px}
+.form-actions,.actions{
   display:flex;
   gap:12px;
   flex-wrap:wrap;

@@ -16,7 +16,7 @@ if ($ajax) {
 // Non-JavaScript fallback: full page
 include 'includes/header.php';
 if ($errors) {
-    echo '<section class="card"><h2>Please fix these</h2><ul>';
+    echo '<section class="card"><h2>Please fix these</h2><ul class="error-list">';
     foreach ($errors as $m) echo '<li>' . e($m) . '</li>';
     echo '</ul><a class="btn" href="index.php">Back to form</a></section>';
 } else {
