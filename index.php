@@ -1,7 +1,8 @@
-<?php include 'includes/header.php'; ?>
+<?php session_start(); if (empty($_SESSION['csrf_token'])) $_SESSION['csrf_token'] = bin2hex(random_bytes(16)); include 'includes/header.php'; ?>
 <section id="form-area" class="card">
 <h1>Registration form</h1><p class="muted">Fields marked * are required.</p>
 <form id="reg-form" action="process.php" method="post" novalidate>
+ <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
  <div class="row"><div class="f"><label for="full_name">Full name *</label><input id="full_name" name="full_name" autocomplete="name"><span class="err"></span></div>
  <div class="f"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email"><span class="err"></span></div></div>
  <div class="row"><div class="f"><label for="phone">Phone (10 digits) *</label><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"><span class="err"></span></div>

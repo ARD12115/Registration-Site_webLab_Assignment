@@ -1,7 +1,7 @@
 // Client-side rules (the server re-checks everything in PHP)
 var Validator = {
   rules: {
-    full_name: function(v){ return /^[A-Za-z .'-]{3,50}$/.test(v) || 'Enter your name (3-50 letters).'; },
+    full_name: function(v){ return /^[\p{L} .'-]{3,50}$/u.test(v) || 'Enter your name (3-50 letters).'; },
     email: function(v){ return /^\S+@\S+\.\S+$/.test(v) || 'Enter a valid email address.'; },
     phone: function(v){ return /^\d{10}$/.test(v.replace(/\D/g,'')) || 'Enter a 10-digit phone number.'; },
     dob: function(v){
